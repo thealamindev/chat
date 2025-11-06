@@ -4,13 +4,12 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardFooter,
+  CardFooter, 
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import {
   getAuth,
-  updateProfile,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { Input } from "@/components/ui/input";
@@ -59,8 +58,8 @@ const Login = () => {
           if (user.emailVerified) {
             navigate("/dashboard");
             dispatch(userLoginInfo(user));
-            setLocalStorage("userLoginInfo", JSON.stringify(user));
-            toast.success("Login Successful");
+            // setLocalStorage("userLoginInfo", JSON.stringify(user));
+            // toast.success("Login Successful");
           } else {
             toast.error("Please Varify Your Email");
           }
@@ -112,7 +111,7 @@ const Login = () => {
                   <Input
                     id="password"
                     type="password"
-                    placeholder="*********"
+                    placeholder="******"
                     onChange={hanldePasswordInput}
                   />
                 </div>

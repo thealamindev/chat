@@ -18,13 +18,44 @@ import profileOne from "/src/assets/profileOne.png";
 import profileTwo from "/src/assets/profileTwo.png";
 import profileThree from "/src/assets/profileThree.png";
 import profileFour from "/src/assets/profileFour.png";
-import { useSelector } from "react-redux";
+// ===========
+import { useDispatch, useSelector } from "react-redux";
+import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+import { useEffect } from "react";
+import { userLoginInfo } from "@/slices/userSlice";
+import { useNavigate } from "react-router-dom";
 
+// =========
 const Dsahboard = () => {
-const data = useSelector((state) => state.useInformation.value);
-console.log(data);
+  const navigate = useNavigate();
+  const auth = getAuth();
+  const dispatch = useDispatch();
+  useEffect(() => {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        dispatch(
+          userLoginInfo({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName,
+            photoURL: user.photoURL,
+          })
+        );
+      } else {
+        dispatch(userLoginInfo(null));
+      }
+    });
+  }, [dispatch]);
+const handleLogout = () => {
+  signOut(auth).then(() => {
+    navigate("/login");
+}).catch((error) => {
+  alert(error)
+});
+}
+  const data = useSelector((state) => state.useInformation.value);
+  console.log(data);
   // Card Part Start
-
 
   const image = [join, joinTow, joinThree];
   const cartTitle = ["Friends Reunion", "Friends Forever", "Crazy Cousins"];
@@ -79,7 +110,6 @@ console.log(data);
 
   return (
     <>
-    
       <div className="bg-[#FCFCFC]">
         <Container>
           <div className="w-[220px] relative">
@@ -104,7 +134,9 @@ console.log(data);
                 </div>
                 <div className="pt-40">
                   <div className="w-[160px] px-10 py-4 hover:bg-white rounded-l-2xl border-r-6 border-primary group my-5">
-                    <Logout className="text-white size-10 group-hover:text-primary" />
+                    <button onClick={handleLogout}>
+                      <Logout className="text-white size-10 group-hover:text-primary" />
+                    </button>
                   </div>
                 </div>
               </Flex>
@@ -129,7 +161,7 @@ console.log(data);
                   <Flex>
                     <Heading
                       className={"text-xl text-black font-semibold"}
-                      text={data.displayName}
+                      text={"Cards"}
                       as={"h3"}
                     />
                     <BsThreeDotsVertical className="size-5 text-primary" />
